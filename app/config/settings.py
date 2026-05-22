@@ -19,6 +19,9 @@ class Settings(BaseSettings):
     ]
     
     # CORS
-    BACKEND_CORS_ORIGINS: list = ["*"] # Allow all for demo purposes, restrict in actual prod
+    BACKEND_CORS_ORIGINS: list = [
+    "http://localhost:3000",
+    "https://lung-cancer-fronte-git-8fac9f-shoaibsultan221166-9222s-projects.vercel.app"
+]# Allow all for demo purposes, restrict in actual prod
 
 settings = Settings()
