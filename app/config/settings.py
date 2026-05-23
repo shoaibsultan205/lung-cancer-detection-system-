@@ -9,7 +9,7 @@ class Settings(BaseSettings):
     MODEL_PATH: str = os.path.join(os.path.dirname(__file__), "..", "models", "lung_colon_resnet18.onnx")
     INPUT_SIZE: tuple = (224, 224)
     
-    # Classes based on the requirements
+    # Classes for prediction
     CLASSES: list = [
         "Colon Adenocarcinoma", 
         "Benign Colon Tissue", 
@@ -18,10 +18,10 @@ class Settings(BaseSettings):
         "Lung Squamous Cell Carcinoma"
     ]
     
-    # CORS
-    BACKEND_CORS_ORIGINS: list = [
-    "http://localhost:3000",
-    "https://lung-cancer-fronte-git-8fac9f-shoaibsultan221166-9222s-projects.vercel.app"
-]# Allow all for demo purposes, restrict in actual prod
+    # CORS Allowed Origins (Production-safe)
+    BACKEND_CORS_ORIGINS: list[str] = [
+        "http://localhost:3000",
+        "https://lung-cancer-frontened.vercel.app"
+    ]
 
 settings = Settings()
